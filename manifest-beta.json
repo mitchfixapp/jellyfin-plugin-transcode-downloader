@@ -9,6 +9,14 @@
     "imageUrl": "https://raw.githubusercontent.com/mitchfixapp/jellyfin-plugin-transcode-downloader/develop/logo/icon.png",
     "versions": [
       {
+        "version": "1.2.7.1",
+        "changelog": "- **Fixed**: changes to the quality presets on the settings page (adding a quality, or renaming or\n  editing one of the defaults) were not saved; after a reload the page showed the default presets\n  again. (#10)",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://github.com/mitchfixapp/jellyfin-plugin-transcode-downloader/releases/download/v1.2.7-beta.1/transcode-downloader_1.2.7.1.zip",
+        "checksum": "d5bfe844da88f03b790fdfcc4f35607a",
+        "timestamp": "2026-12-13T14:18:56.0000000Z"
+      },
+      {
         "version": "1.2.6.3",
         "changelog": "- **Improved**: a finished download whose subtitle tracks had to be left out now shows a warning\n  icon next to its download icon (hover for the reason) instead of a text label.",
         "targetAbi": "10.11.0.0",
