@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics.CodeAnalysis;
 using MediaBrowser.Model.Plugins;
 
 namespace Jellyfin.Plugin.TranscodeDownloader.Configuration;
@@ -9,10 +10,16 @@ namespace Jellyfin.Plugin.TranscodeDownloader.Configuration;
 public class PluginConfiguration : BasePluginConfiguration
 {
     /// <summary>
-    /// Gets the offered quality presets. Left empty by default so the server falls back to
+    /// Gets or sets the offered quality presets. Left empty by default so the server falls back to
     /// built-in presets; the admin can populate/customise it from the dashboard.
     /// </summary>
-    public Collection<QualityPreset> Qualities { get; } = new();
+    /// <remarks>
+    /// Must keep a public setter: Jellyfin deserializes the dashboard's config POST with
+    /// System.Text.Json, which silently skips get-only properties, so a get-only collection
+    /// would drop every edited preset on save (#10).
+    /// </remarks>
+    [SuppressMessage("Usage", "CA2227:Collection properties should be read only", Justification = "System.Text.Json needs a setter to bind the dashboard's POST (#10).")]
+    public Collection<QualityPreset> Qualities { get; set; } = new();
 
     /// <summary>Gets or sets the output video codec ("h264" or "hevc").</summary>
     public string VideoCodec { get; set; } = "h264";
