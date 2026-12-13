@@ -9,6 +9,14 @@
     "imageUrl": "https://raw.githubusercontent.com/mitchfixapp/jellyfin-plugin-transcode-downloader/main/logo/icon.png",
     "versions": [
       {
+        "version": "1.2.7.0",
+        "changelog": "- **Fixed**: changes to the quality presets on the settings page (adding a quality, or renaming or\n  editing one of the defaults) were not saved; after a reload the page showed the default presets\n  again. (#10)",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://github.com/mitchfixapp/jellyfin-plugin-transcode-downloader/releases/download/v1.2.7/transcode-downloader_1.2.7.0.zip",
+        "checksum": "78b8aed874b278b50f59ee5c40a968fa",
+        "timestamp": "2026-12-13T14:33:10.0000000Z"
+      },
+      {
         "version": "1.2.6.0",
         "changelog": "- **Fixed**: on tablets and phones the page could no longer be scrolled after picking a download\n  from an item's \"⋮\" menu — whether the quality picker or the *Download all* dialog was then\n  cancelled or confirmed — until the page was reloaded. (#9)\n- **Fixed**: a download no longer fails outright when the source carries a subtitle track that\n  cannot be stored in an MP4 (a DVB recording with teletext, for example). The download is made\n  without its subtitle tracks instead and shows a warning icon, with the reason as hover text. (#8)\n- **New**: *Subtitles* settings — turn subtitle muxing off altogether, or list subtitle codecs\n  (as Jellyfin shows them in an item's media info, e.g. `DVBTXT`) that are always left out. (#8)",
         "targetAbi": "10.11.0.0",
