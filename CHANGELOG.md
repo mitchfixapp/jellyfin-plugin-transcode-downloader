@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file.
 The CI reads the section for each released version (`## vX.Y.Z`) into the release notes
 and the plugin manifest.
 
+## v1.2.7 - 2026-12-13
+- **Fixed**: changes to the quality presets on the settings page (adding a quality, or renaming or
+  editing one of the defaults) were not saved; after a reload the page showed the default presets
+  again. (#10)
+
 ## v1.2.7-beta.1 - 2026-12-13
 - **Fixed**: changes to the quality presets on the settings page (adding a quality, or renaming or
   editing one of the defaults) were not saved; after a reload the page showed the default presets
