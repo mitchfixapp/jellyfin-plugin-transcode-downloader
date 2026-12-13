@@ -80,7 +80,7 @@ public sealed class TranscodeManager : IDisposable
     private static PluginConfiguration Config => Plugin.Instance!.Configuration;
 
     private static IReadOnlyList<QualityPreset> EffectiveQualities =>
-        Config.Qualities.Count > 0 ? Config.Qualities : DefaultQualities;
+        Config.Qualities is { Count: > 0 } q ? q : DefaultQualities;
 
     private string WorkDir =>
         string.IsNullOrWhiteSpace(Config.WorkPath)
